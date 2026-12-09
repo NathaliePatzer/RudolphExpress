@@ -408,6 +408,7 @@ let level = 1;
 let frameCount = 0;
 let gameSpeed = 3.0;
 let shakeFrames = 0;
+let lastTime = 0;
 
 highscoreEl.textContent = highScore;
 
@@ -472,6 +473,7 @@ function resetGame() {
     gameSpeed = 3.0;
     frameCount = 0;
     shakeFrames = 0;
+    lastTime = 0;
 
     player.y = GAME_HEIGHT / 2 - 16;
     player.vy = 0;
@@ -647,15 +649,15 @@ function triggerGameOver() {
  * ATUALIZAÇÃO DA LÓGICA (UPDATE)
  * ============================================================================
  */
-function update() {
-    frameCount++;
+function update(dt = 1) {
+    frameCount += dt;
 
-    if (shakeFrames > 0) shakeFrames--;
+    if (shakeFrames > 0) shakeFrames = Math.max(0, shakeFrames - dt);
 
     // Atualiza neve continuamente (inclusive na tela inicial)
     for (const flake of snowflakes) {
-        flake.x += flake.speedX - (gameState === 'PLAYING' ? gameSpeed * 0.25 : 0.3);
-        flake.y += flake.speedY;
+        flake.x += (flake.speedX - (gameState === 'PLAYING' ? gameSpeed * 0.25 : 0.3)) * dt;
+        flake.y += flake.speedY * dt;
         if (flake.x < 0) flake.x = GAME_WIDTH;
         if (flake.y > GAME_HEIGHT) {
             flake.y = -4;
@@ -665,24 +667,23 @@ function update() {
 
     // Parallax do cenário
     const bgScroll = gameState === 'PLAYING' ? gameSpeed : 0.8;
-    // O ciclo reseta exatamente no tamanho de 1 unidade do padrão (180px e 90px)
-    mountainsOffset = (mountainsOffset + bgScroll * 0.25) % 180;
-    townOffset = (townOffset + bgScroll * 0.55) % 90;
+    mountainsOffset = (mountainsOffset + bgScroll * 0.25 * dt) % 180;
+    townOffset = (townOffset + bgScroll * 0.55 * dt) % 90;
 
     // Atualiza partículas
     for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life--;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt;
         if (p.life <= 0) particles.splice(i, 1);
     }
 
     // Atualiza textos flutuantes
     for (let i = floatingTexts.length - 1; i >= 0; i--) {
         const ft = floatingTexts[i];
-        ft.y -= 0.9;
-        ft.life--;
+        ft.y -= 0.9 * dt;
+        ft.life -= dt;
         if (ft.life <= 0) floatingTexts.splice(i, 1);
     }
 
@@ -694,7 +695,6 @@ function update() {
         return;
     }
 
-    // Física do jogador
     // Verifica se está planando (segurando o botão durante a descida)
     const isGliding = isHoldingJump && player.vy > 0;
 
@@ -704,15 +704,15 @@ function update() {
         audio.stopGlideSound();
     }
 
-    // Física do jogador
+    // Física do jogador ajustada por dt
     const currentGravity = isGliding ? player.glideGravity : player.gravity;
     const currentMaxFall = isGliding ? player.maxGlideFallSpeed : player.maxFallSpeed;
 
-    player.vy += currentGravity;
+    player.vy += currentGravity * dt;
     if (player.vy > currentMaxFall) {
         player.vy = currentMaxFall;
     }
-    player.y += player.vy;
+    player.y += player.vy * dt;
 
     // Inclinação visual: nivela suavemente o trenó enquanto plana
     player.angle = isGliding
@@ -721,16 +721,15 @@ function update() {
 
     // Partículas sutis de brilho mágico enquanto plana
     if (isGliding) {
-        // Gera 2 partículas por frame espalhadas na altura traseira do trenó
         for (let i = 0; i < 2; i++) {
             particles.push({
                 x: player.x + 2,
-                y: player.y + 4 + Math.random() * (player.height - 4), // Espalha de ponta a ponta na vertical
+                y: player.y + 4 + Math.random() * (player.height - 4),
                 vx: -2.2 - Math.random() * 1.2,
                 vy: (Math.random() - 0.5) * 0.6,
-                size: Math.random() > 0.5 ? 3 : 2, // Pixels bem maiores e visíveis
+                size: Math.random() > 0.5 ? 3 : 2,
                 color: ['#ffd700', '#fff3b0', '#a8dadc'][Math.floor(Math.random() * 3)],
-                life: 24 // Dura mais tempo na tela formando uma cauda longa
+                life: 24
             });
         }
     }
@@ -752,9 +751,8 @@ function update() {
     // Atualiza obstáculos
     for (let i = obstacles.length - 1; i >= 0; i--) {
         const obs = obstacles[i];
-        obs.x -= gameSpeed;
+        obs.x -= gameSpeed * dt;
 
-        // Colisão com chaminé superior ou inferior
         const topBox = { x: obs.x, y: 0, width: obs.width, height: obs.topHeight };
         const botBox = { x: obs.x, y: obs.bottomY, width: obs.width, height: obs.bottomHeight };
 
@@ -763,7 +761,6 @@ function update() {
             return;
         }
 
-        // Pontuação ao ultrapassar obstáculo
         if (!obs.passed && obs.x + obs.width < player.x) {
             obs.passed = true;
             score += 5;
@@ -781,8 +778,8 @@ function update() {
     // Atualiza itens coletáveis (Presentes e Estrelas)
     for (let i = collectibles.length - 1; i >= 0; i--) {
         const item = collectibles[i];
-        item.x -= gameSpeed;
-        item.bobPhase += 0.1;
+        item.x -= gameSpeed * dt;
+        item.bobPhase += 0.1 * dt;
         const currentY = item.y + Math.sin(item.bobPhase) * 5;
 
         const itemBox = {
@@ -1068,9 +1065,14 @@ function draw() {
     ctx.restore();
 }
 
-// Loop Principal (60 FPS)
-function gameLoop() {
-    update();
+// Loop Principal independente de taxa de atualização (normalizado para 60 FPS)
+function gameLoop(timestamp = 0) {
+    if (!lastTime) lastTime = timestamp;
+    // Trava dt em no máximo 3 para evitar saltos gigantes se o jogador trocar de aba
+    const dt = Math.min((timestamp - lastTime) / (1000 / 60), 3);
+    lastTime = timestamp;
+
+    update(dt);
     draw();
     requestAnimationFrame(gameLoop);
 }
@@ -1115,7 +1117,7 @@ musicBtn.addEventListener('click', () => {
 // Inicialização
 window.onload = () => {
     initEnvironment();
-    gameLoop();
+    requestAnimationFrame(gameLoop);
 };
 
 // Controle via Teclado (pressionar)
@@ -1168,4 +1170,5 @@ window.addEventListener('pointerup', () => {
 window.addEventListener('blur', () => {
     isHoldingJump = false;
     canJump = true;
+    lastTime = 0;
 });
