@@ -179,6 +179,48 @@ class ChiptuneAudio {
                 // "And two eyes made out of coal!"
                 { f: 392.00, d: 0.2 }, { f: 440.00, d: 0.2 }, { f: 392.00, d: 0.2 }, { f: 349.23, d: 0.2 }, // Sol Lá Sol Fá
                 { f: 329.63, d: 0.2 }, { f: 293.66, d: 0.2 }, { f: 261.63, d: 0.6 }, { f: 0, d: 0.3 }   // Mi Ré Dó + pausa
+            ],
+            // Música 9: It's Beginning to Look a Lot Like Christmas
+            [
+                // Parte 1: Verso inicial
+                { f: 261.63, d: 0.15 }, { f: 329.63, d: 0.25 }, { f: 392.00, d: 0.15 }, { f: 440.00, d: 0.25 }, // Dó Mi Sol Lá
+                { f: 392.00, d: 0.15 }, { f: 329.63, d: 0.25 }, { f: 261.63, d: 0.15 }, { f: 293.66, d: 0.25 }, // Sol Mi Dó Ré
+                { f: 329.63, d: 0.35 }, { f: 349.23, d: 0.15 }, { f: 392.00, d: 0.45 }, { f: 0, d: 0.1 },       // Mi Fá Sol
+
+                // Parte 2: Continuação do tema
+                { f: 392.00, d: 0.15 }, { f: 440.00, d: 0.25 }, { f: 493.88, d: 0.15 }, { f: 523.25, d: 0.25 }, // Sol Lá Si Dó5
+                { f: 493.88, d: 0.15 }, { f: 440.00, d: 0.25 }, { f: 392.00, d: 0.15 }, { f: 329.63, d: 0.25 }, // Si Lá Sol Mi
+                { f: 293.66, d: 0.55 }, { f: 0, d: 0.15 },                                                    // Ré
+
+                // Parte 3: Segunda frase
+                { f: 293.66, d: 0.15 }, { f: 349.23, d: 0.25 }, { f: 440.00, d: 0.15 }, { f: 493.88, d: 0.25 }, // Ré Fá Lá Si
+                { f: 440.00, d: 0.15 }, { f: 349.23, d: 0.25 }, { f: 293.66, d: 0.15 }, { f: 329.63, d: 0.25 }, // Lá Fá Ré Mi
+                { f: 349.23, d: 0.35 }, { f: 392.00, d: 0.15 }, { f: 440.00, d: 0.45 }, { f: 0, d: 0.1 },       // Fá Sol Lá
+
+                // Parte 4: Fechamento
+                { f: 440.00, d: 0.15 }, { f: 493.88, d: 0.25 }, { f: 523.25, d: 0.25 }, { f: 440.00, d: 0.15 }, // Lá Si Dó5 Lá
+                { f: 392.00, d: 0.25 }, { f: 329.63, d: 0.15 }, { f: 293.66, d: 0.35 }, { f: 329.63, d: 0.15 }, // Sol Mi Ré Mi
+                { f: 261.63, d: 0.65 }, { f: 0, d: 0.3 }                                                      // Dó + pausa final
+            ],
+            // Música 10: O Expresso Polar (Tema Principal / Believe)
+            [
+                // Parte 1: Introdução mágica e subida do tema
+                { f: 261.63, d: 0.25 }, { f: 329.63, d: 0.25 }, { f: 392.00, d: 0.45 }, { f: 440.00, d: 0.25 }, // Dó Mi Sol Lá
+                { f: 392.00, d: 0.55 }, { f: 0, d: 0.1 },                                                     // Sol
+                { f: 349.23, d: 0.25 }, { f: 329.63, d: 0.25 }, { f: 293.66, d: 0.45 }, { f: 329.63, d: 0.25 }, // Fá Mi Ré Mi
+                { f: 261.63, d: 0.6 }, { f: 0, d: 0.15 },                                                    // Dó
+
+                // Parte 2: Refrão principal ("Believe in what your heart is saying...")
+                { f: 392.00, d: 0.2 }, { f: 440.00, d: 0.2 }, { f: 493.88, d: 0.2 }, { f: 523.25, d: 0.45 }, // Sol Lá Si Dó5
+                { f: 493.88, d: 0.25 }, { f: 440.00, d: 0.25 }, { f: 392.00, d: 0.5 }, { f: 0, d: 0.1 },       // Si Lá Sol
+                { f: 349.23, d: 0.25 }, { f: 392.00, d: 0.25 }, { f: 440.00, d: 0.45 }, { f: 392.00, d: 0.25 }, // Fá Sol Lá Sol
+                { f: 329.63, d: 0.55 }, { f: 0, d: 0.15 },                                                    // Mi
+
+                // Parte 3: Clímax do tema ("You have everything you need if you just believe...")
+                { f: 329.63, d: 0.2 }, { f: 349.23, d: 0.2 }, { f: 392.00, d: 0.3 }, { f: 523.25, d: 0.5 },  // Mi Fá Sol Dó5
+                { f: 587.33, d: 0.25 }, { f: 523.25, d: 0.25 }, { f: 493.88, d: 0.45 }, { f: 440.00, d: 0.25 }, // Ré5 Dó5 Si Lá
+                { f: 392.00, d: 0.35 }, { f: 349.23, d: 0.2 }, { f: 329.63, d: 0.25 }, { f: 293.66, d: 0.35 }, // Sol Fá Mi Ré
+                { f: 261.63, d: 0.7 }, { f: 0, d: 0.3 }                                                      // Dó + pausa final
             ]
         ];
     }
@@ -1162,6 +1204,11 @@ canvas.addEventListener('pointerdown', (e) => {
 });
 
 window.addEventListener('pointerup', () => {
+    isHoldingJump = false;
+    canJump = true;
+});
+
+window.addEventListener('pointercancel', () => {
     isHoldingJump = false;
     canJump = true;
 });
