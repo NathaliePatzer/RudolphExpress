@@ -356,7 +356,7 @@ class ChiptuneAudio {
                 this.currentSongIndex = (this.currentSongIndex + 1) % this.songs.length;
             }
 
-            this.musicTimer = setTimeout(playNextNote, note.d * 1000);
+            this.musicTimer = setTimeout(playNextNote, duration * 1000);
         };
 
         playNextNote();
