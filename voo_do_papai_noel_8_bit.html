@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rudolph Express</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%230d1b3e'/%3E%3Crect x='3' y='1' width='2' height='4' fill='%23e6ccb2'/%3E%3Crect x='2' y='2' width='4' height='1' fill='%23e6ccb2'/%3E%3Crect x='11' y='1' width='2' height='4' fill='%23e6ccb2'/%3E%3Crect x='10' y='2' width='4' height='1' fill='%23e6ccb2'/%3E%3Crect x='3' y='5' width='10' height='8' fill='%23b08968'/%3E%3Crect x='4' y='13' width='8' height='2' fill='%239c6644'/%3E%3Crect x='5' y='7' width='2' height='2' fill='%23070d24'/%3E%3Crect x='9' y='7' width='2' height='2' fill='%23070d24'/%3E%3Crect x='6' y='10' width='4' height='3' fill='%23ff002b'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%23ffffff'/%3E%3C/svg%3E">
+    <script src="main.js" defer></script>
+    <!-- Fonte Pixel Art do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-wrapper">
+        <!-- Barra Superior de Pontuação -->
+        <div class="hud-bar">
+            <div class="hud-item">
+                <span class="hud-label">PONTOS:</span>
+                <span id="score-display" class="hud-value hud-score">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">NÍVEL:</span>
+                <span id="level-display" class="hud-value" style="color:#4ea8de;">1</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">RECORDE:</span>
+                <span id="highscore-display" class="hud-value">0</span>
+            </div>
+        </div>
+
+        <!-- Área Principal do Jogo -->
+        <div id="canvas-container">
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- Tela Inicial -->
+            <div id="start-screen" class="overlay-screen">
+                <h1 class="game-title">RUDOLPH EXPRESS<br>Ho ho ho!</h1>
+                <p class="subtitle">
+                    Guie o trenó mágico com o Papai Noel e o Rudolph pela noite de Natal! Desvie das chaminés nevadas e colete presentes e estrelinhas douradas.
+                </p>
+                <div class="legend-box">
+                    <div class="legend-item">🎁 Presente: +10 pts</div>
+                    <div class="legend-item">⭐ Estrela: +25 pts</div>
+                    <div class="legend-item">🏠 Chaminé: +5 pts</div>
+                </div>
+                <button id="start-btn" class="arcade-btn">JOGAR AGORA</button>
+            </div>
+
+            <!-- Tela de Fim de Jogo -->
+            <div id="gameover-screen" class="overlay-screen hidden">
+                <h2 class="game-title" style="color:#ffd166;">FIM DE JOGO!</h2>
+                <div class="final-stats">
+                    <div>PONTUAÇÃO: <span id="final-score" style="color:#5efc82;">0</span></div>
+                    <div>RECORDE: <span id="final-highscore" style="color:#ffd700;">0</span></div>
+                    <div id="new-record-msg" class="new-record-badge hidden">★ NOVO RECORDE! ★</div>
+                </div>
+                <button id="restart-btn" class="arcade-btn btn-red">JOGAR NOVAMENTE</button>
+            </div>
+        </div>
+
+        <!-- Barra Inferior de Controles e Áudio -->
+        <div class="controls-bar">
+            <button id="sound-btn" class="small-btn">🔊 SOM: LIGADO</button>
+            <span class="hint-text">ESPAÇO / SETA CIMA / CLIQUE</span>
+            <button id="music-btn" class="small-btn">🎵 MÚSICA: LIGADA</button>
+        </div>
+    </div>
+</body>
+</html>
